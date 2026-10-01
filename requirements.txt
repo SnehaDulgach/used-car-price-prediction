@@ -4,5 +4,10 @@ scikit-learn
 matplotlib
 seaborn
 scipy
+statsmodels
 
 -e .
+
+
+### Whenever installing new packages, please make sure to add them to this file so that others can install the same dependencies.
+### Also comment -e . while installing new packages to avoid conflicts with the current environment
