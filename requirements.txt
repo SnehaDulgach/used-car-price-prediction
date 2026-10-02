@@ -5,6 +5,7 @@ matplotlib
 seaborn
 scipy
 statsmodels
+dill 
 
 -e .
 
