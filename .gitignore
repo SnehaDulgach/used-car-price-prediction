@@ -147,6 +147,13 @@ activemq-data/
 # SageMath parsed files
 *.sage.py
 
+artifacts/
+*.pkl
+*.csv
+
+__pycache__/
+*.pyc
+
 # Environments
 .env
 .envrc
