@@ -147,9 +147,8 @@ activemq-data/
 # SageMath parsed files
 *.sage.py
 
-artifacts/
-*.pkl
-*.csv
+artifacts/*.pkl
+artifacts/*.csv
 
 __pycache__/
 *.pyc
