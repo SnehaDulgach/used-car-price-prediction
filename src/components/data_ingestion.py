@@ -7,9 +7,6 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from dataclasses import dataclass
 
-from src.components.data_transformation import DataTransformation
-from src.components.model_trainer import ModelTrainer
-
 @dataclass
 class DataIngestionConfig:
     train_data_path: str = os.path.join('artifacts', 'train.csv')
@@ -41,15 +38,3 @@ class DataIngestion:
             )
         except Exception as e:
             raise CustomException(e, sys)
-
-
-if __name__ == "__main__":
-    obj = DataIngestion()
-    train_data_path, test_data_path = obj.initiate_data_ingestion()
-
-    data_transformation = DataTransformation()
-    train_arr, test_arr, _ = data_transformation.initiate_data_transformation(train_data_path, test_data_path)
-
-    model_trainer = ModelTrainer()
-    best_model_name, best_model_score = model_trainer.initiate_model_trainer(train_arr, test_arr)
-    print(f"Best model: {best_model_name}, R2 score: {best_model_score:.4f}")

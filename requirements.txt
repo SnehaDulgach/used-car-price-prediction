@@ -6,6 +6,8 @@ seaborn
 scipy
 statsmodels
 dill 
+FastAPI
+uvicorn
 
 -e .
 
