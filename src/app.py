@@ -1,5 +1,6 @@
+from dataclasses import Field
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Literal
 
 from src.pipeline.predict_pipeline import Custom, PredictPipeline
@@ -11,8 +12,8 @@ predict_pipeline = PredictPipeline()
 class CarInput(BaseModel):
     Brand: str
     model: str
-    Age: int
-    kmDriven: float
+    Age: int = Field(ge=0, le=40)
+    kmDriven: float = Field(ge=0, le=1_000_000)
     Transmission: Literal["Manual", "Automatic"]
     Owner: Literal["first", "second"]
     FuelType: Literal["Petrol", "Diesel", "Hybrid/CNG"]
